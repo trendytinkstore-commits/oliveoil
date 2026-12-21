@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olive Shop</title>
+<meta name="claude:search" content="A small website for an olive shop with olives and olive oil, how they are prepared, and an order form that sends a WhatsApp message. Olive green and golden colors.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef0e6;--ink:#22301f;--green:#55601f;--gold:#e0a21b;--line:#c5cbb6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#172015;--ink:#e8ebdc;--green:#454e1a;--line:#3d4c38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#172015;--ink:#e8ebdc;--green:#454e1a;--line:#3d4c38;color-scheme:dark}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.6rem,7vw,4.6rem)}h2{font-size:2rem;margin-bottom:24px}h3{font-size:1.4rem}
+section,footer{padding:56px max(20px,calc(50% - 480px))}
+.hero{background:var(--green);color:#f4f3df;display:flex;gap:40px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero div:first-child{flex:1 1 320px}
+.hero p{margin:18px 0 28px;max-width:34em}
+.btn{display:inline-block;background:var(--gold);color:#22301f;border:0;border-radius:40px;padding:12px 26px;font:700 1rem Karla,sans-serif;text-decoration:none;cursor:pointer}
+.bottle{width:150px;margin:auto;text-align:center}
+.bottle i{display:block;width:54px;height:66px;margin:auto;background:#22301f;border-radius:10px 10px 2px 2px}
+.bottle b{display:flex;height:230px;align-items:center;justify-content:center;background:var(--gold);color:#22301f;border-radius:60px 60px 22px 22px;font:400 2rem Marcellus,serif}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.row>*{border-top:2px solid var(--gold);padding-top:16px}
+.price{font-weight:700;margin-top:8px}
+ol{padding-left:1.2em;max-width:36em}li{margin-bottom:10px}
+form{display:grid;gap:14px;max-width:420px}
+label{display:grid;gap:4px}
+input,select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+footer{border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div>
+    <h1>Olives and olive oil from Morocco</h1>
+    <p>Table olives and extra virgin olive oil for your everyday meals.</p>
+    <a class="btn" href="#order">Order on WhatsApp</a>
+  </div>
+  <div class="bottle" aria-hidden="true"><i></i><b>Olive</b></div>
+</section>
+<section>
+  <h2>Our products</h2>
+  <div class="row">
+    <div><h3>Extra virgin olive oil</h3><p>Fruity oil for salads, bread and cooking.</p><p class="price">1 L, 100 MAD</p></div>
+    <div><h3>Green olives</h3><p>Firm and tangy, with lemon and herbs.</p><p class="price">500 g, 25 MAD</p></div>
+    <div><h3>Black olives</h3><p>Soft, rich and salty, good with tagines and bread.</p><p class="price">500 g, 30 MAD</p></div>
+  </div>
+</section>
+<section>
+  <h2>From tree to table</h2>
+  <ol>
+    <li>Olives are picked from the tree, green early in the season and black when fully ripe.</li>
+    <li>Table olives are cured to remove their bitterness, then seasoned.</li>
+    <li>Olives for oil are washed, crushed and pressed without heat.</li>
+    <li>Everything is packed in jars and bottles, ready for you.</li>
+  </ol>
+</section>
+<section id="order">
+  <h2>Place your order</h2>
+  <form id="f">
+    <label>Product<select id="p"><option>Extra virgin olive oil, 1 L</option><option>Green olives, 500 g</option><option>Black olives, 500 g</option></select></label>
+    <label>Quantity<input id="q" type="number" min="1" value="1" required></label>
+    <label>Your name<input id="n" required></label>
+    <label>City<input id="c" required></label>
+    <a class="btn" id="send" target="_blank" rel="noopener" href="#order">Send order on WhatsApp</a>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+<footer>Olive Shop, Morocco</footer>
+<script>
+// Put your WhatsApp number here: country code first, digits only (e.g. 2126XXXXXXXX)
+const PHONE = "";
+const $ = id => document.getElementById(id);
+$("send").addEventListener("click", e => {
+  if (!$("f").reportValidity()) return e.preventDefault();
+  if (!PHONE) { e.preventDefault(); $("msg").textContent = "Ordering isn’t set up yet: the shop’s WhatsApp number is missing."; return; }
+  const text = `Hello, I would like to order ${$("q").value} × ${$("p").value}. Name: ${$("n").value}. City: ${$("c").value}.`;
+  e.currentTarget.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+});
+$("f").addEventListener("submit", e => e.preventDefault());
+</script>
+</body>
+</html>
